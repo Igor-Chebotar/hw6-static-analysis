@@ -1,0 +1,74 @@
+name: static-analysis
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static-analysis:
+    runs-on: ubuntu-latest
+    env:
+      REPORT_FILE: static-analysis-report.md
+    steps:
+      - name: Получение кода
+        uses: actions/checkout@v4
+
+      - name: Установка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Установка Java (для системных тестов с сервером)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Установка зависимостей и анализаторов
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Заголовок отчета
+        run: bash ci/report_header.sh
+
+      - name: 1. black
+        run: bash ci/run_check.sh "1. black" black --check --diff .
+
+      - name: 2. flake8
+        run: bash ci/run_check.sh "2. flake8" flake8 src --extend-ignore=CCR001
+
+      - name: 3. flake8-cognitive-complexity
+        run: bash ci/run_check.sh "3. flake8-cognitive-complexity" flake8 src --select=CCR001 --max-cognitive-complexity=7
+
+      - name: 4. pyrefly
+        run: bash ci/run_check.sh "4. pyrefly" pyrefly check
+
+      - name: 5. vulture
+        run: bash ci/run_check.sh "5. vulture" vulture src vulture_whitelist.py
+
+      - name: 6. bandit
+        run: bash ci/run_check.sh "6. bandit" bandit -r src
+
+      - name: 7. pytest
+        run: bash ci/run_check.sh "7. pytest" python -m pytest -v
+
+      - name: Дополнительно. vulture для tests
+        run: bash ci/run_check.sh "Дополнительно. vulture для tests" vulture tests vulture_whitelist_tests.py
+
+      - name: Дополнительно. bandit для tests
+        run: bash ci/run_check.sh "Дополнительно. bandit для tests" bandit -c bandit_tests.yaml -r tests
+
+      - name: Публикация отчета в сводке запуска
+        if: always()
+        run: cat "$REPORT_FILE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Загрузка отчета как artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-analysis-report
+          path: static-analysis-report.md

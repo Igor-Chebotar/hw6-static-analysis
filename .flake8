@@ -1,0 +1,7 @@
+[flake8]
+# Длина строки как у black (88), иначе black и flake8 противоречат друг другу
+max-line-length = 88
+# Стандартный список ignore flake8 плюс E203 (пробел перед ":" в срезах,
+# так форматирует black). Используется ignore, а не extend-ignore, потому что
+# --extend-ignore=CCR001 в командной строке заменяет extend-ignore из файла.
+ignore = E121,E123,E126,E226,E24,E704,W503,W504,E203
