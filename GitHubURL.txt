@@ -1,1 +1,1 @@
-https://github.com//hw6-static-analysis
+https://github.com/Igor-Chebotar/hw6-static-analysis
