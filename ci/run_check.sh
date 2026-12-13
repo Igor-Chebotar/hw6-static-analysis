@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Запуск одной проверки с записью вывода в markdown-отчет.
+# запуск проверки с записью вывода в отчет
 # Использование: ci/run_check.sh "Название" команда [аргументы...]
 set -u
 REPORT="${REPORT_FILE:-static-analysis-report.md}"

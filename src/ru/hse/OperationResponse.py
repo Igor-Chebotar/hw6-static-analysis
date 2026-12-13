@@ -21,7 +21,7 @@ class OperationResponse:
     NULL_ARGUMENT = 10
     CONNECTION_ERROR = 11
 
-    # Предопределенные экземпляры, создаются после определения класса
+    # Предопределенные экземпляры
     ACCOUNT_MANAGER_RESPONSE: ClassVar["OperationResponse"]
     NO_USER_INCORRECT_PASSWORD_RESPONSE: ClassVar["OperationResponse"]
     UNDEFINED_ERROR_RESPONSE: ClassVar["OperationResponse"]
@@ -61,7 +61,7 @@ class OperationResponse:
 
     @classmethod
     def from_string(cls, string: str) -> "OperationResponse":
-        # формат: код[|режим|тело]
+        # код|режим|тело
         try:
             parts = string.split("|", 2)
             code = int(parts[0])
@@ -99,8 +99,7 @@ class OperationResponse:
 
     @staticmethod
     def _response_to_string(obj: Any) -> str:
-        # JSON вместо pickle: результат pickle все равно не читался
-        # методом from_string, а pickle небезопасен
+        # JSON вместо pickle
         try:
             serialized = json.dumps(obj, default=str)
             return base64.b64encode(serialized.encode("utf-8")).decode("utf-8")

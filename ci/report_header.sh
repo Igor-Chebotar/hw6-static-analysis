@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Заголовок отчета: дата, коммит и версии инструментов.
+# заголовок отчета
 set -eu
 REPORT="${REPORT_FILE:-static-analysis-report.md}"
 {

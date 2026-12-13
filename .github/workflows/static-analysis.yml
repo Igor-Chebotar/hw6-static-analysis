@@ -14,15 +14,15 @@ jobs:
       REPORT_FILE: static-analysis-report.md
     steps:
       - name: Получение кода
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Установка Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.13"
 
       - name: Установка Java (для системных тестов с сервером)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
@@ -68,7 +68,7 @@ jobs:
 
       - name: Загрузка отчета как artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: static-analysis-report
           path: static-analysis-report.md

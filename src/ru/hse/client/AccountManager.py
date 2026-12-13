@@ -8,8 +8,7 @@ from ru.hse.IAuthorizationSource import IAuthorizationSource
 from ru.hse.OperationException import OperationException
 from ru.hse.OperationResponse import OperationResponse
 
-# Коды ответа сервера, которые передаются пользователю без изменений.
-# Остальные коды оборачиваются в INCORRECT_RESPONSE.
+# коды, которые возвращаются как есть, остальные -> INCORRECT_RESPONSE
 REGISTER_ERRORS = (
     OperationResponse.CONNECTION_ERROR,
     OperationResponse.UNDEFINED_ERROR,
@@ -95,7 +94,7 @@ class AccountManager:
         self.server_accounts_data = data_source
 
     def auth_source(self) -> IAuthorizationSource:
-        # после init() источник всегда задан, проверка нужна для типизации
+        # для pyrefly, после init() тут не None
         if self.server_auth_data is None:
             raise OperationException(
                 OperationResponse(code=OperationResponse.NULL_ARGUMENT)
@@ -146,7 +145,7 @@ class AccountManager:
         self, login: str, response: OperationResponse
     ) -> OperationResponse:
         session = response.body
-        # номер сессии 0 корректен: сервер выдает его первому пользователю
+        # сессия 0 тоже валидная
         if isinstance(session, int):
             account = Account(login)
             account.active_session = session
@@ -196,5 +195,5 @@ class AccountManager:
 
     def get_exceptions(self) -> List[OperationException]:
         with self.exceptions_lock:
-            # копия, чтобы список нельзя было изменить снаружи
+            # возвращаем копию
             return list(self.exceptions_list)

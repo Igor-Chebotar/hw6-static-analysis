@@ -23,8 +23,7 @@ def _wait_port(host: str, port: int, timeout_s: float = 10.0) -> None:
 
 
 def _wait_routes(url: str, timeout_s: float = 10.0) -> None:
-    # порт открывается раньше, чем сервер регистрирует маршруты,
-    # поэтому ждем, пока /login перестанет отвечать 404
+    # порт открывается раньше, чем появляются маршруты
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         with suppress(requests.RequestException):
@@ -36,7 +35,7 @@ def _wait_routes(url: str, timeout_s: float = 10.0) -> None:
 
 
 def _stop_server(process: Popen) -> None:
-    # сначала просим сервер завершиться командой stop, затем завершаем процесс
+    # сначала пробуем остановить через stop
     with suppress(OSError, ValueError):
         if process.stdin:
             process.stdin.write("stop\n")

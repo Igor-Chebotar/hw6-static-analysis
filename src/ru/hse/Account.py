@@ -4,7 +4,7 @@ from typing import List, Optional, Tuple
 from ru.hse.IAccountDataSource import IAccountDataSource
 from ru.hse.OperationResponse import OperationResponse
 
-# Ответы сервера, которые заменяются стандартными экземплярами
+# стандартные ответы для этих кодов
 STANDARD_RESPONSES = {
     OperationResponse.CONNECTION_ERROR: OperationResponse.CONNECTION_ERROR_RESPONSE,
     OperationResponse.NOT_LOGGED: OperationResponse.NOT_LOGGED_RESPONSE,

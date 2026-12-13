@@ -54,9 +54,7 @@ class ApiClient(IAccountDataSource, IAuthorizationSource):
         return self.post("/account/logout", body)
 
     def ping(self, host: str, retry_count: int) -> bool:
-        # Проверка доступности через TCP-подключение к порту сервера.
-        # Раньше вызывался системный ping через shell=True,
-        # что позволяло выполнить произвольную команду через host.
+        # проверяем, что порт сервера открыт
         port = urlparse(self.connection_uri).port or 80
         for _ in range(max(1, retry_count)):
             try:
